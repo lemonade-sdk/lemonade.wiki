@@ -29,3 +29,26 @@ If you would prefer not to use the systemd service you can disable the service w
 **Modifying the service**
 
 If you want to disable confinement rules, change the process or any other settings you can modify the service with `systemctl edit lemonade-server.service` and then restart it with `systemctl restart lemonade-server.service`
+
+## v9.3.0 - v9.3.1
+
+### Windows
+
+Lemonade v9.3.1 completely overhauls the support for Ryzen AI SW as we move from RAI 1.6 to 1.7.
+
+**Breaking Changes**
+
+- All `oga-*` recipes have been replaced by a monolithic `ryzenai-llm` recipe (npu vs. hybrid vs. cpu is auto-detected).
+- *All* previous `oga-hybrid` and `oga-npu` models are invalidated and no longer supported.
+- The `oga-cpu` models are still there, the recipe is just changed to `ryzenai-llm`.
+
+
+**Migration**
+
+Prior to updating to Lemonade v9.3.1, we suggest removing all RAI 1.6 models. The simplest way to do this is to open the Lemonade App and click the "trash can" delete button next to all downloaded oga-hybrid and oga-npu models. You can also use `lemonade-server list` to see your installed models on the command line and `lemonade-server delete MODEL` to remove a model.
+
+If you've already upgraded to v9.3.1, you can go into your Hugging Face cache directory (which defaults to `~/.cache/huggingface/hub`, where `~` is your home directory). Delete any model folder whose name starts with `models--amd`. You may also want to open your user models file (at `~/.cache/lemonade/user_models.json`) and remove any entry that has an `oga-*` recipe.
+
+**New Models**
+
+Lemonade v9.3.1 provides access to *all* RAI 1.7 NPU and Hybrid models, about 70 total. For support with these models, please file an issue on the [Ryzen AI SW repo](https://github.com/amd/RyzenAI-SW).
