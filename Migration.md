@@ -52,3 +52,15 @@ If you've already upgraded to v9.3.1, you can go into your Hugging Face cache di
 **New Models**
 
 Lemonade v9.3.1 provides access to *all* RAI 1.7 NPU and Hybrid models, about 70 total. For support with these models, please file an issue on the [Ryzen AI SW repo](https://github.com/amd/RyzenAI-SW).
+
+## v9.3.x - v9.4.0
+
+### Linux
+
+There is now only a single `.deb` file in each release, `lemonade-server.deb`. This installer includes Lemonade Server as well as the web app.
+
+The electron app is now available as a standalone AppImage. The benefits of this are:
+1. The AppImage can be added at any time to a `lemonade-server.deb` install.
+2. The AppImage can be installed on a client device, for use with a remote Lemonade Server, without any need to also install Lemonade Server on that client.
+
+`.deb` users migrating to Lemonade v9.4.0 need to first `sudo apt remove lemonade` or `sudo apt remove lemonade-server-minimal`, depending on which `.deb` they had installed previously.
