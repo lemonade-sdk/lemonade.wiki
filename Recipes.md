@@ -17,4 +17,8 @@ Some presets for Qwen3.5-35B-A3B with parameters recommended by [Unsloth](https:
 
 [Qwen3.5-35B-A3B-ThinkingCoder.json](https://github.com/user-attachments/files/25752877/Qwen3.5-35B-A3B-ThinkingCoder.json)
 
+Thinking preset for Qwen3.5-9B. Can be easily adapted to the other small version of Qwen3.5
+
+[Qwen3.5-9B-Thinking.json](https://github.com/user-attachments/files/25788722/Qwen3.5-9B-Thinking.json)
+
 > ***Note*** `ctx_size = 0` sets the context size to the model's preferred context size, 256K in this case.
