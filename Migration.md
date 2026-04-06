@@ -64,3 +64,19 @@ The electron app is now available as a standalone AppImage. The benefits of this
 2. The AppImage can be installed on a client device, for use with a remote Lemonade Server, without any need to also install Lemonade Server on that client.
 
 `.deb` users migrating to Lemonade v9.4.0 need to first `sudo apt remove lemonade` or `sudo apt remove lemonade-server-minimal`, depending on which `.deb` they had installed previously.
+
+## v10.x - v10.1
+
+This is the **spring cleaning** update. The purpose of this work is to reset some of the early design choices that have been limiting the reach and flexibility of Lemonade.
+
+1. The default port is changing from `8000` to `13305`.
+2. The `lemonade-router` executable has been renamed to `lemond`.
+3. The `lemonade-server` CLI is deprecated. The installers on all operating systems will start the `lemond` service automatically after install and on startup, so no more need for `lemonade-server serve`.
+4. A new `lemonade` CLI is available to manage `lemond`, including a longstanding feature request: `lemonade config` lets you view the entire configuration at once, and change the port, host, max loaded models, llamacpp backend, etc. etc. *at runtime* without restarting the service.
+5. The `lemonade config` command replaces the `lemonade-server serve` CLI args *and* the env vars / conf file for configuring `lemond`. 
+    - The only remaining `lemond` CLI args are `--port` and `--host`, for in case you need to change those to start `lemond` in the first place.
+    - The only remaining env vars are `LEMONADE_API_KEY` and `HF_TOKEN`, since those are secrets.
+
+Please see the [Configuration Guide](https://github.com/lemonade-sdk/lemonade/blob/main/docs/server/configuration.md) for full instructions on the new `lemonade config` command.
+
+Note: The deprecated `lemonade-server` CLI will be available for 1 month, and will be removed in the first release that comes after May 6, 2026.
