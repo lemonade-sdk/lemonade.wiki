@@ -75,7 +75,9 @@ This is the **spring cleaning** update. The purpose of this work is to reset som
 4. A new `lemonade` CLI is available to manage `lemond`, including a longstanding feature request: `lemonade config` lets you view the entire configuration at once, and change the port, host, max loaded models, llamacpp backend, etc. etc. *at runtime* without restarting the service.
 5. The `lemonade config` command replaces the `lemonade-server serve` CLI args *and* the env vars / conf file for configuring `lemond`. 
     - The only remaining `lemond` CLI args are `--port` and `--host`, for in case you need to change those to start `lemond` in the first place.
-    - The only remaining env vars are `LEMONADE_API_KEY` and `HF_TOKEN`, since those are secrets.
+    - The only remaining env vars are:
+        - `LEMONADE_API_KEY` and `HF_TOKEN`, since those are secrets.
+        - `HF_HOME` and `HF_HUB_CACHE` are also still respected.
 
 Please see the [Configuration Guide](https://github.com/lemonade-sdk/lemonade/blob/main/docs/server/configuration.md) for full instructions on the new `lemonade config` command.
 
@@ -83,4 +85,5 @@ Note: The deprecated `lemonade-server` CLI will be available for 1 month, and wi
 
 Additional Notes:
 - Clear any API keys and manually migrate them using `sudo systemctl edit lemonade-server`.
+- If you had a custom models location set by `HF_HOME` or `HF_HUB_CACHE` and your models aren't showing up, do `sudo systemctl edit lemonade-server` and add `HF_HOME` or `HF_HUB_CACHE` there.
 - Logs now stream over websocket on port 9000 by default.
