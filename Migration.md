@@ -80,3 +80,7 @@ This is the **spring cleaning** update. The purpose of this work is to reset som
 Please see the [Configuration Guide](https://github.com/lemonade-sdk/lemonade/blob/main/docs/server/configuration.md) for full instructions on the new `lemonade config` command.
 
 Note: The deprecated `lemonade-server` CLI will be available for 1 month, and will be removed in the first release that comes after May 6, 2026.
+
+Additional Notes:
+- Clear any API keys and manually migrate them using `sudo systemctl edit lemonade-server`.
+- Logs now stream over websocket on port 9000 by default.
