@@ -1,3 +1,1 @@
-# repo-manager
-
-- [Release reviews](repo-manager/index)
+Welcome to the lemonade wiki!
