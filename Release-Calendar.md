@@ -3,8 +3,8 @@ Lemonade releases every Wednesday. This page holds a calendar for who is respons
 | Date    | Release Manager |
 |---------|-----------------|
 | ~~June 10~~ | ~~Jeremy~~          |
-| June 17 | Ken             |
-| June 24 | Krishna         |
+| June 17 | Krishna       |
+| June 24 | Ken               |
 | July 1  | Jeremy          |
 | July 8  | Mario           |
 | July 15 | Ken             |
