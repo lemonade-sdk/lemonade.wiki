@@ -1,5 +1,7 @@
 Each release is announced on Discord and copied here for posterity.
 
+Format: put a L1 heading `#` with the exact content of the git tag for the release, then paste the content of the announcement verbatim below that.
+
 # v10.8.0
 
 ## Lemonade v10.8.0
