@@ -2,6 +2,38 @@ Each release is announced on Discord and copied here for posterity.
 
 Format: put a L1 heading `#` with the exact content of the git tag for the release, then paste the content of the announcement verbatim below that.
 
+# v10.8.1
+
+## Lemonade v10.8.1
+
+@releases Fresh Lemonade is out! This release brings you the power of speculative decoding with new Gemma-4 MTP models, gets your Radeon cards back on track, and makes backend installs tougher than ever — plus a neat bench logging trick for measuring output quality.
+
+### Breaking Changes
+- The `--model-draft`, `-md`, and `--spec-draft-model` flags are now reserved for internal speculative-decoding use, so they can no longer be slipped through `llamacpp_args`.
+
+### Speculative Decoding with Gemma-4 Models
+@bitgamma added support for draft (drafter/MTP/EAGLE3) checkpoints in the llamacpp recipe and registered a batch of new Gemma-4 MTP models that you can pull and try. The automatic `ctx_size` heuristic was also refactored to weight KV-cache cost across sliding-window vs full-attention layers, giving every platform — not just one OS — more accurate context estimates.
+
+### Radeon RX dGPUs are back on track
+If you're rocking a RDNA2/3/4 Radeon card, ROCm installs should work again thanks to <@924840864432390165> (wildcard arch support in the install gate) and @jtlayton (GPU detection prefix-wildcard fix for KFD-derived arches like gfx1103). And a shout-out to @matthewjhunter for prepending `LD_LIBRARY_PATH` when launching the ROCm whisper-server so it no longer aborts at startup over `libamd_comgr.so.3`.
+
+### Crash-safe backend installs
+@ianbmacdonald made (re)installations resilient: downloads and extraction happen in a staging directory first, and the binary only swaps into place once verified — so an interrupted download can never leave you with a broken backend anymore. If your GitHub "latest" lookup is unreachable, Lemonade falls back to your installed version instead of blowing up.
+
+### Quality metrics with `bench --response-log`
+@ckuethe added `--response-log FILE` to `lemonade bench`, so every model's response gets captured alongside run metadata into a JSONL file — perfect for post-run quality evaluation or side-by-side comparisons.
+
+### Additional Improvements
+- Better HTTP error handling: bad audio files and malformed request bodies now return proper 400s instead of leaking 500s, by @abn and @Kushal1213.
+- The `/v1/images/edits` endpoint accepts `image[]` array syntax (e.g. Open WebUI compatibility), by @sagebind; copy-to-clipboard buttons work over plain HTTP now, by @blackdeathdrow.
+- Windows 7z extraction no longer flashes a console window — clean heads-up display thanks to <@239445513542303755>.
+- CI automation keeps stable-diffusion.cpp backend pins healthy and auto-update-ready, by @fl0rianr; macOS Metal whisper got bumped to v1.8.5 (then dialed back to v1.8.4 for a known issue) with test hardening from @fl0rianr and @GabrielReusRodriguez.
+- Docs polish: Debian 13 install fix by @superm1, plus a brand-new documentation style guide by <@379811340564299777> to keep future contribs on point.
+- `lemon-prod` pool-membership labels now gate all self-hosted runner jobs in the CI/release workflows, with fresh docs from @jeremyfowers covering the release-branch workflow end-to-end.
+- `lemonade backends` now shows only recipes and backends we actively support by default; run `lemonade backends --all` if you want to see the complete list.
+
+Full release notes: https://github.com/lemonade-sdk/lemonade/releases/tag/v10.8.1 — let us know how those Radeon fixes work for you!
+
 # v10.8.0
 
 ## Lemonade v10.8.0
