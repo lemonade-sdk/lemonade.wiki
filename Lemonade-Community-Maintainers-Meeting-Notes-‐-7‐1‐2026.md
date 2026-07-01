@@ -1,4 +1,3 @@
-# Lemonade Community Maintainers Meeting Notes
 
 **Date:** 7/1/2026
 
