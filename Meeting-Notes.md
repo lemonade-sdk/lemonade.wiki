@@ -227,11 +227,9 @@
 
 ## Lemonade Meetup: July 22, 2026
 
-We were fortunate to have the opportunity for a Lemonade meet up at AMD Advancing AI Day yesteday! It has been wonderful to see people here at the conference. Here are some notes:
+We were fortunate to have the opportunity for a Lemonade meet up at AMD Advancing AI Day! We discussed a range of topics from the user personas we serve, to the way we maintain the project, to the future roadmap and working groups.
 
 Attendees: Jeremy, @mikkoph @geramyl @sofiageo @fl0rianr_89165 @clemperorpenguin @.supermario1 @danielhn4744 @ramkrishna2910 @kovtcharov_amd_74552 @avatarh @kenvandine @.sawan.  @sreeram.20 Adrian Macias, Kevin Cazabon, Logan Wemyss
-
-We discussed a range of topics from the user personas we serve, to the way we maintain the project, to the future roadmap and working groups.
 
 ### Who we serve
 
