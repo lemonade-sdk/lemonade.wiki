@@ -225,3 +225,61 @@
 ### Other (no action)
 - Interest in wiring in LiteRT as a backend, potentially extending Lemonade to more devices (mobile, home routers, edge/telco) — feasible, not yet scoped.
 
+## Lemonade Meetup: July 22, 2026
+
+We were fortunate to have the opportunity for a Lemonade meet up at AMD Advancing AI Day yesteday! It has been wonderful to see people here at the conference. Here are some notes:
+
+Attendees: Jeremy, @mikkoph @geramyl @sofiageo @fl0rianr_89165 @clemperorpenguin @.supermario1 @danielhn4744 @ramkrishna2910 @kovtcharov_amd_74552 @avatarh @kenvandine @.sawan.  @sreeram.20 Adrian Macias, Kevin Cazabon, Logan Wemyss
+
+We discussed a range of topics from the user personas we serve, to the way we maintain the project, to the future roadmap and working groups.
+
+### Who we serve
+
+Lemonade today serves (at least!) 3 personas, with 3 more emergent personas on the horizon. 
+
+Current personas:
+- Exploring local AI: people getting their first great experience with local LLMs, image gen, etc. Hopefully getting inspired and becoming a builder!
+- Personal AI server: connected Lemonade to great apps for productivity, coding, and creativity as part of daily workflows.
+- Software vendors: building Lemonade support into their own apps for first-class local AI support.
+
+Emergent personas:
+- Personal agent appliance: plug-and-play device that works without a keyboard or monitor, and serves agents over wifi right away.
+- Enterprise token server: use local AI to replace cloud AI for the employees of a company.
+- Embedded: robotics, automotive, etc. use cases that rely on vision, VLAs, and Lemonade's current capability set.
+
+### Top Topics
+
+#### Project Management 
+
+We have a consensus that the fast pace of the project has allowed bugs, issues, and PRs to pile up. We also want to take a look at future feature scope increases. Our goal is to ensure Lemonade and the core lemond SDK are a consistent experience for contributors, users, and downstream projects.
+
+#### New GUI
+
+The GUI3 project is nearly ready to merge! This is a complete overhaul of the Lemonade GUI. It adds many features for users and developers alike, and provides a new foundation for future work. 
+
+GUI3 also needs to do an even better job of referring users to state of the art apps like AnythingLLM, Hermes, and OpenCode that use Lemonade as an inference runtime.
+
+We’re going to need everyone’s help with the beta!
+
+#### AMD Skills
+
+AMD has launched [agent skills](https://github.com/amd/skills) into the official skills marketplaces for Claude, OpenAI, and Cursor. This includes Lemonade-based skills! We have an opportunity to expand this catalogue, which can reach the massive user bases of those companies.
+
+### Next Initiatives
+
+* Improve the marketplace with metadata, mcp, install buttons, and links to more AMD playbooks.
+* Extend the mcp to let people completely explore lemonade in natural language.
+* Pursue first class support in third party apps (Hermes, OpenCode, etc.).
+* Daniel and Sawan to co-found a new Skills working group.
+* Daniel to investigate additional dGPU runners for CI.
+* Jeremy to found a QA working group.
+    * Upgraded bug auditing: track amount of live bugs, and trace them back to the PR that introduced them, see if repo-manager caught it or not.
+    * Code deduplication bot to combat the way agentic coding repeating functionality.
+    * Geramy: Stress testing long running agents and finding graceful failure scenarios (telling the agent it ran out of memory, ran out of context, etc).
+    * Add Radeon emulators to CI.
+* Declaring victory on the Omni Models working group! The foundation has been built, and we will continue maintaining and extending it over time.
+* Daniel and Florian to analyze the apparent overlap between the skills and MCP.
+* Krishna to recruit Ken, Sawan, and Geramy to explore the router functionality.
+* Florian to launch the GUI3 beta after we return from the conference!
+
+
