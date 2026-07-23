@@ -229,7 +229,7 @@
 
 We were fortunate to have the opportunity for a Lemonade meet up at AMD Advancing AI Day! We discussed a range of topics from the user personas we serve, to the way we maintain the project, to the future roadmap and working groups.
 
-Attendees: Jeremy, @mikkoph @geramyl @sofiageo @fl0rianr_89165 @clemperorpenguin @.supermario1 @danielhn4744 @ramkrishna2910 @kovtcharov_amd_74552 @avatarh @kenvandine @.sawan.  @sreeram.20 Adrian Macias, Kevin Cazabon, Logan Wemyss
+Attendees: Jeremy, @mikkoph @geramyl @sofiageo @fl0rianr_89165 @clemperorpenguin @.supermario1 @danielhn4744 @ramkrishna2910 @kovtcharov_amd_74552 @avatarh @kenvandine @.sawan.  @sreeram.20 Adrian Macias, Kevin Cazabon, Logan Wemyss, Ali Haidous, Rakesh Anigundi
 
 ### Who we serve
 
