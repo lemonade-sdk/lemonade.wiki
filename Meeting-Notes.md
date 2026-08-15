@@ -281,3 +281,95 @@ AMD has launched [agent skills](https://github.com/amd/skills) into the official
 * Florian to launch the GUI3 beta after we return from the conference!
 
 
+## Lemonade Maintainer Meeting, Minutes - Aug 14, 2026
+
+### 1. GUI 3 MVP and Release Push
+- A functioning mobile GUI will land in this release, which has been a long-standing community ask.
+- Accessibility work included: Kyle added a11y tests covering screen readers and similar assistive tooling. Plus a large batch of new features.
+- Status: feature frozen and effectively architecture frozen. The remaining job is to land the MVP, merge to main, and release.
+- Acknowledged that this back-pressures a lot of contributor ideas waiting to merge. The pace is deliberately aggressive, possibly slightly too aggressive. Remaining work is finite but will not close out today.
+
+### 2. Internationalization and Translation
+- Very strong demand for Chinese across Lemonade, consistent with the recent model config changes.
+- Framing: the goal right now is not to ship translation, it is to avoid architectural decisions that make translation painful later.
+- Target surface is the web GUI, not the Tauri shell. Tauri is just desktop window chrome around the web version and introduces little written language of its own.
+- Stack constraints discussed: React front end with text in JSX, no server-side rendering. Likely approach is a lookup or template function that swaps text chunks, plus locale files (the common pattern being XML-style translation files).
+- Concern raised that the diff from an automated refactor would be hard to review for silent breakage, so scope and diff shape matter.
+- AMD already has translation capability in house: Ben has translated playbooks into roughly 29 languages. Consensus that if this is an AMD business initiative, AMD should lead and fund the translation work.
+- Preference for keeping translated strings in separate files owned by separate people, so they are not constantly rewritten by feature work.
+- **Action:** Florian to run an AI scan of the codebase for translation readiness and post findings in Discord, tagging Jeremy and Mario.
+
+### 3. Plugin System (Lemonade Backend Gateway)
+- Proposal is under discussion in a dedicated Discord channel. Link shared in chat. The effort lead was not on the call, so no decisions were taken.
+- Objective 1: a backend or engine should not need to be in-tree to be tried with Lemonade.
+- Objective 2: sandbox backends. Today Lemonade pulls a backend artifact from GitHub and runs it. As more backends from lesser known authors are added, both deliberate compromise and upstream supply chain attacks become more likely.
+- Preference expressed for OCI containers with a container store, minimal pinned images built from something like Alpine/musl, and lifecycle management around them, rather than pip-level isolation.
+- Security-first policy suggestion: standardized policies per engine. Text in, text out, defined acceptable file paths, no arbitrary network egress or DNS lookups.
+- Counterpoint raised: sandboxing that pins dependencies away from upstream security maintainers creates its own vulnerability surface. Published research puts the CVE exploitation window at roughly 8 hours, far tighter than the release cycle, so pinned libraries must be upgradable independently of a Lemonade release.
+- **Action:** Feedback goes to the proposal author in the Discord channel. Converge quickly on an MVP (llama.cpp working easily, plus sandboxing) and put everything else on a follow-on roadmap.
+
+### 4. Benchmarking
+- Iswarya is building an ongoing llama.cpp performance dataset. Dimensions are model x backend x performance, where performance splits into TTFT/prefill tokens per second and decode tokens per second.
+- Coverage: hot models from Lemonade's model registry on a rolling basis, plus a fixed preset list so some models are tracked over long durations.
+- Backends today include Vulkan and several internal AMD llama.cpp forks, all public forks, so they plug in easily. More backends with better performance are known to be coming.
+- Pipeline: a nightly regression generates artifacts that are committed to a benchmark-data branch inside the Lemonade repo. An HTML dashboard reads the latest commit from that branch. Preference to move artifacts to GitHub releases later.
+- Current limits: short context only, capped at 4K by the llama.cpp bench harness. Long context is the next priority.
+- Hardware today is GFX1151 (Strix Halo), with a DGX box also available for some runs. Expanding to more hardware configurations is planned.
+- Intended payoff: before each release, use regression data to pick the best backend per model, so pulling a model also pulls the right backend for it.
+- Raised on the call: backend choice depends on hardware and concurrency as well as model (serving one user vs 100 vs 1000 points to different backends), so there are at least three decision layers. Lemonade Router already supports rule-based selection here; applicability to be checked.
+- George is building an outward-facing benchmarking website. Plan is Aishwarya's nightly data as the common baseline, plus community-submitted results from their own hardware and scenarios via the CLI bench tool and eventually the GUI.
+- The GUI 3 branch had local-benchmark code that was cut for MVP scope. It could return to support community result upload and sharing.
+- **Action:** Aishwarya and George to work out how nightly artifacts feed the public website.
+- **Action:** Aishwarya to add long context, expand backend coverage, and integrate with the backend plugin work so plugin authors can benchmark their backends.
+
+### 5. Multi-Node Clustering (Strix Halo over Thunderbolt)
+- Clustering here means physically stacked boxes joined by a Thunderbolt cable, splitting one model at high speed across two machines. Not pooled cloud machines accessed one at a time.
+- The project cannot drive this without hardware, so the ask is for community members who own multiple Strix Halo boxes to work on it together. Several people on the call have such setups.
+- vLLM supports this today. A llama.cpp PR is in flight.
+- Works with the Thunderbolt 5 driver using RDMA. Reported working end to end after changes made against the repo. Throughput figure cited as roughly 50 to 60 percent, but the transcript is garbled on whether that is a gain or a caveat (verify).
+- Two Strix Halo machines with RDMA over Thunderbolt have been attached as GitHub runners so the RDMA driver can be tested.
+- Technical notes: the Thunderbolt/USB stream driver is not RDMA. The current implementation is RDMA verbs on top of existing infrastructure and still uses CPU to move data, so most of the gain is reduced overhead. Polling mode and newer kernel features are further upside.
+- An internal AMD team is working on this but is not ready to publish.
+- Existing published results live in Donato's Strix Halo home lab Discord channel and an associated GitHub discussion.
+
+### 6. Issue and PR Triage
+- A local-AI PR triage project is up and doing a good job. Plan is to extend it to issues and use the same framework to burn down the backlog faster.
+- Manual gardening also done: comments left on the oldest page of PRs asking contributors to either make a merge plan or close.
+- Work stalled because CI broke and the GUI 3 release became the bottleneck. Now back to top-two priority.
+- **Action:** Resume and complete triage automation once GUI 3 ships.
+
+### 7. CDNA Packaging and ROCm 7.14
+- Open question: ship CDNA tarballs the old way, via the experimental path, before Mario's new packaging work in PR #2768 lands (verify PR number).
+- CDNA has been working for over a month. A couple of PRs in the queue unblock the CI problems, including PR #3333 for vLLM ROCm (verify), which enables the old path with the existing comments addressed.
+- Argument for shipping now: all the RDNA work moves to the old method today, so bringing CDNA and RDNA into parallel before migrating everything to the new method in a week or two means fewer surprises, and gets Hot Aisle qualification sorted before Mario's work lands.
+- CI and hardware: Hot Aisle can be pulled per cycle to run the qualification leg, and that logic does not change when packaging changes. MI300 access on Fireworks was not obvious to set up, though there are Fireworks credits available to use.
+- Release behavior unchanged: stable artifacts either stay put when no qualification leg ran, or move forward when wheels are in place and qualified on GPU.
+- ROCm 7.14 packaging change worth broadcasting: the default acquisition path is now a PyPI wheel that gets downloaded and unzipped as your copy of ROCm. Expect to see pip installs during C++ builds. A config option to use tarballs remains, but tarballs are roughly twice the size. On Windows, wheels are tried first with a fallback if Python pieces are missing.
+- **Action:** Jeremy to re-review Mario's ROCm 7.14 PR immediately after the call, targeting merge today so it lands in the next release.
+- **Action:** Ian to land the queued CI-unblocking PRs and ship CDNA via the existing path.
+
+### 8. HRX Backend for llama.cpp
+- The HRX team is targeting a public alpha shortly. Early Qwen 3 8B numbers were described as very good.
+- Plan once the alpha lands: wire it into the benchmarking suite and into Lemonade as an experimental backend. Expectations set at alpha quality.
+- Expected side benefit: smaller llama.cpp artifacts, since a complete copy of the ROCm kernel library is not needed to run it. Unreleased, so unverified.
+
+### 9. Smart Router
+- Milestone 1 / MVP shipped with v11.5. Foundations are holding, with no need so far to revisit early design decisions.
+- Customer traction: conversations underway with customers other AMD teams are engaged with, good interest from several, and meetings already scheduled.
+- Phase 2 milestone is open, driven by issues found in real use plus ideas from the recent wave of router announcements, looking specifically for approaches not already tried.
+- Research issues opened on KV cache transfer and session transfer across different backends and heterogeneous environments.
+- Position taken: the unit of transfer is the session, not just KV cache. A session includes KV, tool calls, file handles and more. No portable session definition or spec exists today, which is what the vLLM collaboration is aimed at, including the security implications of moving a session package across a local/cloud boundary. Cross-backend transfer comes after that.
+- Reference point: an NVIDIA publication from roughly a week and a half prior on cross-model KV cache transfer, showing good results within a model family.
+- Use case framing from the discussion: work locally, ship the session to the cloud when the routing policy calls for it, run it there, then bring it back. Applies across local, on-prem and multiple cloud tiers, and potentially across models of different capability operating on the same session.
+- Near-term deliverables: ship routing policies through Hugging Face so users can try them without authoring their own, and get to working with Claude Code in one command.
+- Also engaging vLLM and folks at Google. Discord channel: cloud-local-hybrid.
+
+### 10. Lemonade Nexus
+- Naming note: Fireworks announced a product called Nexus. Ours is Lemonade Nexus, small L, different thing.
+- Current work is remote vTPM attestation, the final piece before it is ready.
+- Mechanism: a VM's TPM partners with the TPM on a pre-approved machine running the server software, presents information for verification, and repeats across servers until all approve the join. Servers keep a local database of approved binary checksums, cross-attest as new releases appear in the GitHub repo, and allow both forward upgrades and backward downgrades without being denied network access.
+- User model: install Lemonade and that machine becomes an inference device on the network. Install Lemonade mobile and you reach all your devices, in network and out. Companies can create employee groups (IT, engineering, graphics) and grant device access by group. No driver installs or special setup required.
+- The network is democratically distributed. The initial binary and server is currently master, which is a risk until quorum is reached. Four servers are now running, which is judged barely enough to start a quorum and distribute the master key, after which no single server holds it.
+- Called out as critical for the new GUI, since users will expect accounts and saved data. Argues for moving fast here.
+- Phase 2 is the community network, an open-router-style but community-based model with a token exchange. Usage and borrowing tracking already exists, and much of the exchange code is written, but the design needs care so that Lemonade is not the only possible exchange. Gateway participation, where others run gateways and get paid for it, is also being considered.
+
