@@ -87,3 +87,55 @@ Additional Notes:
 - Clear any API keys and manually migrate them using `sudo systemctl edit lemonade-server`.
 - If you had a custom models location set by `HF_HOME` or `HF_HUB_CACHE` and your models aren't showing up, do `sudo systemctl edit lemonade-server` and add `HF_HOME` or `HF_HUB_CACHE` there.
 - Logs now stream over websocket on port 9000 by default.
+
+## v11.7.x / v11.8.0 - v11.8.1
+
+### Linux (`.deb` / PPA systemd service)
+
+v11.8.0 moved the service's files to follow the Filesystem Hierarchy Standard, but shipped a migration bug that could hide your `config.json` and downloaded models after an `apt upgrade` (see [#3387](https://github.com/lemonade-sdk/lemonade/issues/3387)). v11.8.1 fixes the migration and keeps models under the service's state directory so they are never copied across drives.
+
+Where the systemd service keeps things:
+
+| | v11.7.x and earlier | v11.8.0 | v11.8.1 |
+|---|---|---|---|
+| Config (`config.json`, …) | `/var/lib/lemonade/.cache/lemonade/` | `/var/lib/lemonade/` | `/var/lib/lemonade/` |
+| Downloaded backends | `/var/lib/lemonade/.cache/lemonade/bin/` | `/var/cache/lemonade/bin/` | `/var/cache/lemonade/bin/` |
+| Models (Hugging Face) | `/var/lib/lemonade/.cache/huggingface/` | `/var/cache/huggingface/` | `/var/lib/lemonade/.cache/huggingface/` |
+
+(Windows, macOS, and `pip` installs are unaffected — their locations did not change.)
+
+**If you upgraded from v11.7.x (or earlier) straight to v11.8.1** — nothing to do. v11.8.1 automatically moves your `config.json` and backends into place and finds your models where they already are.
+
+**If you ran v11.8.0, did nothing to work around the bug, then upgraded to v11.8.1** — nothing to do. Your data never actually moved under v11.8.0, so v11.8.1 recovers it the same way as above. (If v11.8.0 wrote out a fresh default `config.json`, v11.8.1 will not overwrite it; your previous settings are preserved at `/var/lib/lemonade/.cache/lemonade/config.json`, and you can re-apply them with `lemonade config set`.)
+
+**If you installed v11.8.0 fresh, or manually moved your data into the v11.8.0 layout, then upgraded to v11.8.1** — your config and backends carry over automatically, but any models you downloaded while on v11.8.0 live in `/var/cache/huggingface`, whereas v11.8.1 resolves models under `/var/lib/lemonade/.cache/huggingface`. Rather than moving the data, point the service back at the v11.8.0 location by restoring the `HF_HOME` setting the release dropped:
+
+```
+sudo systemctl edit lemond
+```
+
+Add these lines in the editor, then save and exit:
+
+```
+[Service]
+Environment=HF_HOME=/var/cache/huggingface
+```
+
+Then restart the service and confirm your models are found:
+
+```
+sudo systemctl restart lemond
+lemonade list
+```
+
+**If you were on v11.7.x, upgraded to v11.8.0 (which stopped showing your models), downloaded more models while on v11.8.0, then upgraded to v11.8.1** — your models are now split across two locations: the originals in `/var/lib/lemonade/.cache/huggingface` (which v11.8.1 uses) and the ones you added under v11.8.0 in `/var/cache/huggingface`. Because they are in two places, the `HF_HOME` override above can only point at one of them, so consolidate them into the v11.8.1 location instead:
+
+```
+sudo systemctl stop lemond
+sudo mkdir -p /var/lib/lemonade/.cache/huggingface/hub
+sudo cp -a /var/cache/huggingface/hub/. /var/lib/lemonade/.cache/huggingface/hub/
+sudo rm -rf /var/cache/huggingface
+sudo chown -R lemonade:lemonade /var/lib/lemonade/.cache/huggingface
+sudo systemctl start lemond
+lemonade list
+```
