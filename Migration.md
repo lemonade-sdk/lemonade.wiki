@@ -102,7 +102,7 @@ Where the systemd service keeps things:
 | Downloaded backends | `/var/lib/lemonade/.cache/lemonade/bin/` | `/var/cache/lemonade/bin/` | `/var/cache/lemonade/bin/` |
 | Models (Hugging Face) | `/var/lib/lemonade/.cache/huggingface/` | `/var/cache/huggingface/` | `/var/lib/lemonade/.cache/huggingface/` |
 
-(Windows, macOS, and `pip` installs are unaffected — their locations did not change.)
+(Windows, macOS, and embedded installs are unaffected)
 
 **If you upgraded from v11.7.x (or earlier) straight to v11.8.1** — nothing to do. v11.8.1 automatically moves your `config.json` and backends into place and finds your models where they already are.
 
