@@ -154,3 +154,9 @@ Where Windows keeps configuration:
 **If you upgraded from v11.7.x to v11.8.0 or later** — v11.8.0+ automatically migrates configuration files (`config.json`, `user_models.json`, `recipe_options.json`, `mcp_servers.json`, `jobs.json`) from `%USERPROFILE%\.cache\lemonade\` to `%USERPROFILE%\.config\lemonade\` on first startup. Models are unaffected and remain in `%USERPROFILE%\.cache\huggingface\`.
 
 No manual action is needed. If you want to use the old cache directory for both cache and config (portable install behavior), pass the cache directory as the first argument: `lemond %USERPROFILE%\.cache\lemonade`
+
+### Docker
+
+The container path `/opt/lemonade/.config/lemonade` must be persisted by adding a volume before upgrading to 11.8.0. If you already upgraded o it, you must copy the live data from within the container to an existing volumes before recreating the container in order to save config files then restore them afterward.
+
+See https://github.com/lemonade-sdk/lemonade/blob/v11.8.0/docs/guide/install/docker.md#docker-compose-setup
