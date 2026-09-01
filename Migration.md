@@ -102,7 +102,7 @@ Where the systemd service keeps things:
 | Downloaded backends | `/var/lib/lemonade/.cache/lemonade/bin/` | `/var/cache/lemonade/bin/` | `/var/cache/lemonade/bin/` |
 | Models (Hugging Face) | `/var/lib/lemonade/.cache/huggingface/` | `/var/cache/huggingface/` | `/var/lib/lemonade/.cache/huggingface/` |
 
-(Windows, macOS, and embedded installs are unaffected)
+(macOS and embedded installs are unaffected)
 
 **If you upgraded from v11.7.x (or earlier) straight to v11.8.1** — nothing to do. v11.8.1 automatically moves your `config.json` and backends into place and finds your models where they already are.
 
@@ -139,3 +139,21 @@ sudo chown -R lemonade:lemonade /var/lib/lemonade/.cache/huggingface
 sudo systemctl start lemond
 lemonade list
 ```
+
+### Windows
+
+v11.8.0 changed the configuration directory location on Windows. This change was not documented in the original PR [#3028](https://github.com/lemonade-sdk/lemonade/pull/3028).
+
+Where Windows keeps configuration:
+
+| | v11.7.x and earlier | v11.8.0+ |
+|---|---|---|
+| Config (`config.json`, …) | `%USERPROFILE%\.cache\lemonade\` | `%USERPROFILE%\.config\lemonade\` |
+| Models (Hugging Face) | `%USERPROFILE%\.cache\huggingface\` | `%USERPROFILE%\.cache\huggingface\` |
+
+**If you upgraded from v11.7.x to v11.8.0 or later** — your models are unaffected, but Lemonade will create a fresh default `config.json` in the new location (`%USERPROFILE%\.config\lemonade\`). To restore your previous settings:
+
+1. Copy your old config: `copy %USERPROFILE%\.cache\lemonade\config.json %USERPROFILE%\.config\lemonade\config.json`
+2. Restart Lemonade Server
+
+Alternatively, you can point Lemonade back to the old config location by setting the `LEMONADE_CACHE_DIR` environment variable to `%USERPROFILE%\.cache\lemonade`.
