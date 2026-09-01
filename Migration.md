@@ -142,7 +142,7 @@ lemonade list
 
 ### Windows
 
-v11.8.0 changed the configuration directory location on Windows. This change was not documented in the original PR [#3028](https://github.com/lemonade-sdk/lemonade/pull/3028).
+v11.8.0 changed the configuration directory location on Windows. This change was not documented in the original PR [#3028](https://github.com/lemonade-sdk/lemonade/pull/3028), which incorrectly stated that Windows paths were "unchanged" and that the old location was `%LOCALAPPDATA%`.
 
 Where Windows keeps configuration:
 
@@ -151,9 +151,6 @@ Where Windows keeps configuration:
 | Config (`config.json`, …) | `%USERPROFILE%\.cache\lemonade\` | `%USERPROFILE%\.config\lemonade\` |
 | Models (Hugging Face) | `%USERPROFILE%\.cache\huggingface\` | `%USERPROFILE%\.cache\huggingface\` |
 
-**If you upgraded from v11.7.x to v11.8.0 or later** — your models are unaffected, but Lemonade will create a fresh default `config.json` in the new location (`%USERPROFILE%\.config\lemonade\`). To restore your previous settings:
+**If you upgraded from v11.7.x to v11.8.0 or later** — v11.8.0+ automatically migrates configuration files (`config.json`, `user_models.json`, `recipe_options.json`, `mcp_servers.json`, `jobs.json`) from `%USERPROFILE%\.cache\lemonade\` to `%USERPROFILE%\.config\lemonade\` on first startup. Models are unaffected and remain in `%USERPROFILE%\.cache\huggingface\`.
 
-1. Copy your old config: `copy %USERPROFILE%\.cache\lemonade\config.json %USERPROFILE%\.config\lemonade\config.json`
-2. Restart Lemonade Server
-
-Alternatively, you can point Lemonade back to the old config location by setting the `LEMONADE_CACHE_DIR` environment variable to `%USERPROFILE%\.cache\lemonade`.
+No manual action is needed. If you want to use the old cache directory for both cache and config (portable install behavior), pass the cache directory as the first argument: `lemond %USERPROFILE%\.cache\lemonade`
