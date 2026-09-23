@@ -14,7 +14,11 @@ Lemonade releases every Wednesday. This page holds a calendar for who is respons
 | ~~Aug 12~~ | ~~Krishna~~       |
 | ~~Aug 19~~ | ~~Mario~~          |
 | ~~Aug 26~~ | ~~Jeremy~~          |
-| Sep 2  | Ken           |
-| Sep 9 | Mario             |
-| Sep 16 | Krishna         |
-| Sep 23 | Jeremy          |
+| ~~Sep 2~~  | ~~Ken~~           |
+| ~~Sep 9~~ | ~~Mario~~             |
+| ~~Sep 16~~ | ~~Krishna~~         |
+| ~~Sep 23~~ | ~~Jeremy~~          |
+| Sep 30  | Ken           |
+| Oct 7 | Krishna             |
+| Oct 14 | Mario         |
+| Oct 21 | Jeremy          |
