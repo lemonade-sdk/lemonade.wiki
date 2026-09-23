@@ -1,8 +1,9 @@
-Lemonade releases every Wednesday. This page holds a calendar for who is responsible for the release on which Wednesday.
+Lemonade releases every Wednesday.  Candidates for the next week are posted the week before.
+This page holds a calendar for who is responsible for the release on which Wednesday.
 
-| Date    | Release Manager |
-|---------|-----------------|
-| Sep 30  | Ken           |
-| Oct 7 | Krishna             |
-| Oct 14 | Mario         |
-| Oct 21 | Jeremy          |
+| Date    | Release Manager | Release Cycle|
+|---------|-----------------|--------------|
+| Sep 30  | Ken             | 2026.40.x    |
+| Oct 7   | Krishna         | 2026.41.x    |
+| Oct 14  | Mario           | 2026.42.x    |
+| Oct 21  | Jeremy          | 2026.43.x    |
