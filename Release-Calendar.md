@@ -19,3 +19,4 @@ This page holds a calendar for who is responsible for the release on which Wedne
 | Dec 23-30  | Christmas break...             | -    |
 | Dec 30 - Jan 6   | Christmas break...             | -    |
 | Jan 6-13   | Krishna         | 2027.2.x    |
+| Jan 13-20   | Ken         | 2027.3.x    |
