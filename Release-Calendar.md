@@ -17,5 +17,5 @@ This page holds a calendar for who is responsible for the release on which Wedne
 | Dec 9 -16  | Iswarya| 2026.51.x    |
 | Dec 16-23  | Satya | 2026.52.x    |
 | Dec 23-30  | Christmas break...             | -    |
-| Dec 30 - Jan 6   | Ken         | 2027.1.x    |
+| Dec 30 - Jan 6   | Christmas break...             | -    |
 | Jan 6-13   | Krishna         | 2027.2.x    |
